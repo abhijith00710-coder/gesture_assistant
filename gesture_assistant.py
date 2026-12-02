@@ -16,9 +16,9 @@ CAMERA_ID = 0
 
 CSV_FILE = "gesture_logs.csv"
 
-COOLDOWN = 5
+HOLD_DURATION = 4.0  # Gesture must remain stable for 4 seconds
 
-CONFIRMATION_FRAMES = 8
+GESTURE_CHANGE_TOLERANCE = 0.25  # Ignore very brief detection flicker
 
 MAX_HISTORY = 6
 
@@ -81,12 +81,14 @@ if not os.path.exists(CSV_FILE):
 # GLOBAL VARIABLES
 # =========================================================
 
-last_action_time = 0
+candidate_gesture = ""
+candidate_since = 0.0
+candidate_confidence = 0
 
-previous_gesture = ""
+pending_gesture = ""
+pending_since = 0.0
 
-gesture_counter = 0
-
+action_triggered = False
 gesture_history = []
 
 
@@ -368,7 +370,8 @@ def draw_dashboard(
     gesture,
     confidence,
     message,
-    status
+    status,
+    hold_progress=0.0
 ):
 
     height, width, _ = frame.shape
@@ -416,6 +419,16 @@ def draw_dashboard(
         cv2.FONT_HERSHEY_SIMPLEX,
         0.6,
         (255, 255, 255),
+        2
+    )
+
+    cv2.putText(
+        frame,
+        f"Hold: {min(hold_progress, HOLD_DURATION):.1f}/{HOLD_DURATION:.0f}s",
+        (330, 100),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.6,
+        (0, 220, 255),
         2
     )
 
@@ -567,62 +580,47 @@ def draw_dashboard(
 # MAIN LOOP
 # =========================================================
 
+STATUS_MESSAGES = {
+    "OPEN PALM": "EMERGENCY",
+    "THUMBS UP": "SAFE",
+    "TWO FINGERS": "ASSISTANCE",
+    "INDEX FINGER": "HELP",
+    "THREE FINGERS": "REQUEST",
+    "OK SIGN": "CONFIRMED",
+    "FIST": "CANCELLED"
+}
+
 while True:
 
     ret, frame = cap.read()
 
-
     if not ret:
-
         print("Could not access camera.")
-
         break
 
-
     # Mirror image
-
     frame = cv2.flip(frame, 1)
 
-
     # RGB conversion
+    rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
 
-    rgb_frame = cv2.cvtColor(
-        frame,
-        cv2.COLOR_BGR2RGB
-    )
+    # MediaPipe hand detection
+    result = hands.process(rgb_frame)
 
-
-    # MediaPipe
-
-    result = hands.process(
-        rgb_frame
-    )
-
-
-    # Default values
-
+    # Default dashboard values
     current_gesture = "NO HAND"
-
     confidence = 0
-
-    message = "Show a hand gesture"
-
+    message = "Show and hold a hand gesture"
     status = "READY"
+    hold_progress = 0.0
 
-
-    # =====================================================
-    # HAND DETECTED
-    # =====================================================
+    current_time = time.time()
 
     if result.multi_hand_landmarks:
 
         detected_gestures = []
 
-
         for hand_landmarks in result.multi_hand_landmarks:
-
-
-            # Draw landmarks
 
             mp_drawing.draw_landmarks(
                 frame,
@@ -630,207 +628,142 @@ while True:
                 mp_hands.HAND_CONNECTIONS
             )
 
-
-            # Detect gesture
-
-            detected_gesture, detected_confidence = (
-                detect_gesture(hand_landmarks)
+            detected_gesture, detected_confidence = detect_gesture(
+                hand_landmarks
             )
-
 
             detected_gestures.append(
-                (
-                    detected_gesture,
-                    detected_confidence
-                )
+                (detected_gesture, detected_confidence)
             )
 
-
-        # -------------------------------------------------
-        # USE FIRST HAND
-        # -------------------------------------------------
-
+        # Use the first hand, as in the original project.
         current_gesture = detected_gestures[0][0]
-
         confidence = detected_gestures[0][1]
 
-
-        # -------------------------------------------------
-        # TWO HANDS
-        # -------------------------------------------------
-
+        # Treat two detected hands as a separate state.
         if len(detected_gestures) == 2:
-
             current_gesture = "TWO HANDS"
-
             confidence = 95
-
             message = "Two hands detected"
-
-            status = "MULTI-HAND MODE"
-
-
         else:
-
             message = GESTURE_MESSAGES.get(
                 current_gesture,
                 "Unknown gesture"
             )
 
+        # A brief detection fluctuation should not immediately reset the timer.
+        if not candidate_gesture:
+            candidate_gesture = current_gesture
+            candidate_since = current_time
+            candidate_confidence = confidence
+            pending_gesture = ""
+            action_triggered = False
 
-        # =================================================
-        # GESTURE CONFIRMATION
-        # =================================================
-
-        if current_gesture == previous_gesture:
-
-            gesture_counter += 1
+        elif current_gesture == candidate_gesture:
+            # The same gesture is still being detected.
+            pending_gesture = ""
+            candidate_confidence = confidence
 
         else:
+            # Wait briefly to confirm that this is a real gesture change,
+            # rather than one unstable camera frame.
+            if pending_gesture != current_gesture:
+                pending_gesture = current_gesture
+                pending_since = current_time
 
-            previous_gesture = current_gesture
+            elif current_time - pending_since >= GESTURE_CHANGE_TOLERANCE:
+                candidate_gesture = current_gesture
+                candidate_since = current_time
+                candidate_confidence = confidence
+                pending_gesture = ""
+                action_triggered = False
 
-            gesture_counter = 1
+        # Calculate how long the current candidate has remained stable.
+        hold_progress = max(0.0, current_time - candidate_since)
 
+        if pending_gesture:
+            status = "CHECKING MOVEMENT"
+            message = "Keep the new gesture steady..."
 
-        # -------------------------------------------------
-        # CONFIRMED GESTURE
-        # -------------------------------------------------
+        elif hold_progress < HOLD_DURATION:
+            status = "HOLD GESTURE"
+            message = (
+                f"Hold {candidate_gesture} for "
+                f"{HOLD_DURATION - hold_progress:.1f} more seconds"
+            )
 
-        if gesture_counter >= CONFIRMATION_FRAMES:
+        elif not action_triggered:
 
-            current_time = time.time()
+            # Only recognized commands are recorded and spoken.
+            if candidate_gesture in GESTURE_MESSAGES and candidate_gesture != "UNKNOWN":
 
+                confirmed_message = GESTURE_MESSAGES[candidate_gesture]
 
-            # Check cooldown
+                add_history(candidate_gesture, candidate_confidence)
 
-            if (
-                current_time - last_action_time
-                > COOLDOWN
-            ):
+                log_gesture(
+                    candidate_gesture,
+                    candidate_confidence,
+                    confirmed_message
+                )
 
-                if current_gesture != "UNKNOWN":
+                # Speak an acknowledgement for EVERY recognized command.
+                speak(confirmed_message)
 
-                    add_history(
-                        current_gesture,
-                        confidence
-                    )
+                status = STATUS_MESSAGES.get(
+                    candidate_gesture,
+                    "ACTION CONFIRMED"
+                )
+                message = confirmed_message
 
+            else:
+                status = "NOT RECOGNIZED"
+                message = "Gesture not recognized. Try again."
 
-                    log_gesture(
-                        current_gesture,
-                        confidence,
-                        message
-                    )
+            # Prevent the same held pose from firing repeatedly.
+            action_triggered = True
 
-
-                    # Voice feedback
-
-                    if current_gesture == "OPEN PALM":
-
-                        speak(
-                            "Emergency assistance requested"
-                        )
-
-                        status = "EMERGENCY"
-
-
-                    elif current_gesture == "THUMBS UP":
-
-                        speak(
-                            "You are marked as safe"
-                        )
-
-                        status = "SAFE"
-
-
-                    elif current_gesture == "TWO FINGERS":
-
-                        speak(
-                            "Assistance requested"
-                        )
-
-                        status = "ASSISTANCE"
-
-
-                    elif current_gesture == "INDEX FINGER":
-
-                        speak(
-                            "Help requested"
-                        )
-
-                        status = "HELP"
-
-
-                    elif current_gesture == "THREE FINGERS":
-
-                        speak(
-                            "Water or food requested"
-                        )
-
-                        status = "REQUEST"
-
-
-                    elif current_gesture == "OK SIGN":
-
-                        speak(
-                            "Confirmed"
-                        )
-
-                        status = "CONFIRMED"
-
-
-                    elif current_gesture == "FIST":
-
-                        speak(
-                            "Alert cancelled"
-                        )
-
-                        status = "CANCELLED"
-
-
-                    last_action_time = current_time
-
+        else:
+            # Keep the confirmed action visible without repeating its audio.
+            status = STATUS_MESSAGES.get(
+                candidate_gesture,
+                "ACTION CONFIRMED"
+            )
+            message = GESTURE_MESSAGES.get(
+                candidate_gesture,
+                "Gesture confirmed"
+            )
 
     else:
+        # No hand: clear the candidate so the next gesture can be detected
+        # as a fresh action, including repeating the same gesture later.
+        candidate_gesture = ""
+        candidate_since = 0.0
+        candidate_confidence = 0
+        pending_gesture = ""
+        pending_since = 0.0
+        action_triggered = False
 
-        previous_gesture = ""
-
-        gesture_counter = 0
-
-
-    # =====================================================
-    # DRAW UI
-    # =====================================================
-
+    # Draw dashboard
     draw_dashboard(
         frame,
         current_gesture,
         confidence,
         message,
-        status
+        status,
+        hold_progress
     )
 
-
-    # =====================================================
-    # SHOW WINDOW
-    # =====================================================
-
+    # Show window
     cv2.imshow(
         "AI Gesture-Based Assistive Communication",
         frame
     )
 
-
-    # =====================================================
-    # QUIT
-    # =====================================================
-
+    # Quit
     key = cv2.waitKey(1) & 0xFF
 
-
     if key == ord("q"):
-
         break
 
 

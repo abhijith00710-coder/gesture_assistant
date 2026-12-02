@@ -1,0 +1,118 @@
+Time,Gesture,Status
+2026-08-12 01:51:51,OPEN PALM,Emergency Assistance Requested
+2026-08-12 01:51:57,OPEN PALM,Emergency Assistance Requested
+2026-08-12 01:52:02,THUMBS UP,User Safe
+2026-08-12 01:52:07,OPEN PALM,Emergency Assistance Requested
+2026-08-12 01:52:13,THUMBS UP,User Safe
+2026-08-12 01:52:18,THUMBS UP,User Safe
+2026-08-12 01:52:23,OPEN PALM,Emergency Assistance Requested
+2026-08-12 01:52:28,TWO FINGERS,Assistance Requested
+2026-08-12 01:52:34,OPEN PALM,Emergency Assistance Requested
+2026-08-12 01:52:39,THUMBS UP,User Safe
+2026-08-12 01:52:48,THUMBS UP,User Safe
+2026-08-12 01:52:53,THUMBS UP,User Safe
+2026-08-12 01:52:58,THUMBS UP,User Safe
+2026-08-12 01:53:03,THUMBS UP,User Safe
+2026-08-12 01:53:08,OPEN PALM,Emergency Assistance Requested
+2026-08-12 01:53:41,TWO FINGERS,Assistance Requested
+2026-08-12 01:53:48,OPEN PALM,Emergency Assistance Requested
+2026-08-12 01:53:53,THUMBS UP,User Safe
+2026-08-12 01:53:58,THUMBS UP,User Safe
+2026-08-12 01:54:04,THUMBS UP,User Safe
+2026-08-12 01:54:09,OPEN PALM,Emergency Assistance Requested
+2026-08-12 01:54:19,TWO FINGERS,Assistance Requested
+2026-08-12 01:54:25,TWO FINGERS,Assistance Requested
+2026-08-12 01:54:30,THUMBS UP,User Safe
+2026-08-12 01:54:52,TWO FINGERS,Assistance Requested
+2026-08-12 01:54:57,TWO FINGERS,Assistance Requested
+2026-08-12 01:55:02,THUMBS UP,User Safe
+2026-08-12 01:55:07,OPEN PALM,Emergency Assistance Requested
+2026-08-12 01:55:34,FIST,Alert Cancelled
+2026-08-12 01:55:45,OPEN PALM,Emergency Assistance Requested
+2026-08-12 01:55:57,TWO FINGERS,Assistance Requested
+2026-08-12 01:56:02,THUMBS UP,User Safe
+2026-08-12 01:56:08,THUMBS UP,User Safe
+2026-08-12 01:56:13,FIST,Alert Cancelled
+2026-08-12 01:56:18,THUMBS UP,User Safe
+2026-08-12 01:56:25,TWO FINGERS,Assistance Requested
+2026-08-12 02:01:47,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 02:01:53,TWO FINGERS,92%,Please assist me
+2026-08-12 02:01:58,THUMBS UP,90%,I am safe
+2026-08-12 02:02:03,THUMBS UP,90%,I am safe
+2026-08-12 02:02:08,TWO FINGERS,92%,Please assist me
+2026-08-12 02:02:15,TWO HANDS,95%,Two hands detected
+2026-08-12 02:02:20,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 02:02:26,TWO HANDS,95%,Two hands detected
+2026-08-12 02:02:31,TWO HANDS,95%,Two hands detected
+2026-08-12 02:02:37,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 02:02:42,TWO FINGERS,92%,Please assist me
+2026-08-12 02:02:47,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 02:02:52,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 02:02:57,FIST,90%,Alert cancelled
+2026-08-12 02:03:02,THUMBS UP,90%,I am safe
+2026-08-12 02:03:07,FIST,90%,Alert cancelled
+2026-08-12 02:03:12,THUMBS UP,90%,I am safe
+2026-08-12 02:03:17,THUMBS UP,90%,I am safe
+2026-08-12 02:03:24,TWO FINGERS,92%,Please assist me
+2026-08-12 02:04:49,TWO FINGERS,92%,Please assist me
+2026-08-12 02:05:09,TWO FINGERS,92%,Please assist me
+2026-08-12 02:05:14,TWO FINGERS,92%,Please assist me
+2026-08-12 02:05:23,TWO FINGERS,92%,Please assist me
+2026-08-12 02:05:31,TWO FINGERS,92%,Please assist me
+2026-08-12 02:05:36,TWO FINGERS,92%,Please assist me
+2026-08-12 02:05:41,TWO FINGERS,92%,Please assist me
+2026-08-12 02:05:49,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 02:05:55,THUMBS UP,90%,I am safe
+2026-08-12 02:06:00,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 02:06:05,TWO FINGERS,92%,Please assist me
+2026-08-12 02:06:10,THUMBS UP,90%,I am safe
+2026-08-12 14:00:17,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 14:00:28,TWO FINGERS,92%,Please assist me
+2026-08-12 14:00:33,TWO FINGERS,92%,Please assist me
+2026-08-12 14:00:38,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 14:00:52,TWO HANDS,95%,Two hands detected
+2026-08-12 14:00:57,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 14:01:02,THUMBS UP,90%,I am safe
+2026-08-12 14:01:11,TWO FINGERS,92%,Please assist me
+2026-08-12 14:01:17,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 14:01:23,TWO HANDS,95%,Two hands detected
+2026-08-12 14:01:28,TWO HANDS,95%,Two hands detected
+2026-08-12 14:01:50,INDEX FINGER,90%,I need help
+2026-08-12 14:01:55,TWO FINGERS,92%,Please assist me
+2026-08-12 14:02:00,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 14:02:06,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 14:02:35,OPEN PALM,95%,Emergency assistance requested
+2026-08-12 14:02:47,TWO FINGERS,92%,Please assist me
+2026-08-14 14:19:13,OPEN PALM,95%,Emergency assistance requested
+2026-08-14 14:36:36,INDEX FINGER,90%,I need help
+2026-08-14 14:36:41,OPEN PALM,95%,Emergency assistance requested
+2026-08-14 14:36:46,OPEN PALM,95%,Emergency assistance requested
+2026-08-14 14:36:54,OPEN PALM,95%,Emergency assistance requested
+2026-08-14 14:46:06,TWO HANDS,95%,Two hands detected
+2026-08-14 14:46:21,TWO HANDS,95%,Two hands detected
+2026-08-14 14:46:45,FIST,90%,Alert cancelled
+2026-12-02 17:59:06,OPEN PALM,95%,Emergency assistance requested
+2026-12-02 17:59:11,OPEN PALM,95%,Emergency assistance requested
+2026-12-02 17:59:17,TWO FINGERS,92%,Please assist me
+2026-12-02 17:59:22,OPEN PALM,95%,Emergency assistance requested
+2026-12-02 17:59:32,TWO FINGERS,92%,Please assist me
+2026-12-02 17:59:38,OPEN PALM,95%,Emergency assistance requested
+2026-12-02 17:59:43,OPEN PALM,95%,Emergency assistance requested
+2026-12-02 17:59:59,TWO HANDS,95%,Two hands detected
+2026-12-02 18:00:06,TWO FINGERS,92%,Please assist me
+2026-12-02 18:00:19,OPEN PALM,95%,Emergency assistance requested
+2026-12-02 18:00:24,TWO HANDS,95%,Two hands detected
+2026-12-02 18:00:30,THUMBS UP,90%,I am safe
+2026-12-02 18:00:36,INDEX FINGER,90%,I need help
+2026-12-02 18:02:45,FIST,90%,Alert cancelled
+2026-12-02 18:02:52,FIST,90%,Alert cancelled
+2026-12-02 18:02:58,FIST,90%,Alert cancelled
+2026-12-02 18:03:08,FIST,90%,Alert cancelled
+2026-12-02 18:03:27,TWO HANDS,95%,Two hands detected
+2026-12-02 18:03:37,FIST,90%,Alert cancelled
+2026-12-02 18:03:44,FIST,90%,Alert cancelled
+2026-12-02 18:03:50,THUMBS UP,90%,I am safe
+2026-12-02 18:03:57,TWO HANDS,95%,Two hands detected
+2026-12-02 18:04:02,TWO HANDS,95%,Two hands detected
+2026-12-02 18:04:07,OPEN PALM,95%,Emergency assistance requested
+2026-12-02 18:04:12,OPEN PALM,95%,Emergency assistance requested
